@@ -28,6 +28,12 @@ def main() -> None:
     # the first thing the judge reads.
     if "stars:" not in ENTRY[:20]:
         raise ValueError("entry must open with a star rating")
+    # Complaint first, reason to return second: that order is the
+    # Yelp shape, so guard both halves against a careless trim.
+    if "one more email for 11 minutes" not in ENTRY:
+        raise ValueError("entry must keep the 11-minute complaint")
+    if not ENTRY.endswith("apologizes to my left ear like a landlord."):
+        raise ValueError("entry must end on the left-ear apology")
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8", newline="\n") as f:
         f.write(ENTRY)
